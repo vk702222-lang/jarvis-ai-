@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061426">
+<title>JARVIS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#061426;--panel:#0b2038;--line:#17466a;--cyan:#55d9ff;--muted:#9bb9cc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 8%,#123c5e 0,#061426 42%,#030914 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e9f8ff;min-height:100vh}
+main{max-width:760px;margin:auto;padding:20px 16px 36px}.top{text-align:center;padding:18px 0 10px}
+.kicker{letter-spacing:.28em;color:var(--cyan);font-size:11px}.brand{font-size:34px;letter-spacing:.2em;margin:8px 0 0;text-shadow:0 0 22px #32caff}.sub{color:var(--muted);font-size:12px;letter-spacing:.14em}
+.orb-wrap{display:flex;justify-content:center;padding:25px 0 18px}.orb{width:172px;height:172px;border-radius:50%;border:1px solid #4bd8ff;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1d6685 0,#0b2a46 48%,#061426 70%);box-shadow:0 0 22px #1c9dce, inset 0 0 28px #2aa9d5;cursor:pointer}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #37bfe9;border-radius:50%;inset:-10px;opacity:.55;animation:spin 12s linear infinite}
+.orb:after{inset:-19px;border-style:dashed;opacity:.3;animation-direction:reverse}
+.orb span{font-size:46px;color:#b9f1ff;text-shadow:0 0 18px #5de0ff}
+@keyframes spin{to{transform:rotate(360deg)}}.status{text-align:center;color:var(--cyan);font-size:12px;letter-spacing:.18em;min-height:20px}
+.panel{background:#091c31dc;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:15px;box-shadow:0 12px 34px #0005}
+.panel h2{font-size:13px;letter-spacing:.12em;color:var(--cyan);margin:0 0 12px}
+#chat{height:230px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 12px;border-radius:13px;max-width:90%;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.bot{background:#102e49;border:1px solid #1c5676;align-self:flex-start}.user{background:#12415b;border:1px solid #247ba0;align-self:flex-end}
+.controls{display:flex;gap:9px;margin-top:12px}.controls input{flex:1;min-width:0;background:#061426;border:1px solid #24516e;border-radius:12px;padding:12px;color:white;font-size:14px}
+button{background:linear-gradient(135deg,#0b83b2,#155078);border:1px solid #3bc8f4;color:white;border-radius:12px;padding:11px 14px;font-weight:650;cursor:pointer}
+button.secondary{background:#102b43;border-color:#24516e}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.tile{background:#0a1b2e;border:1px solid #194565;border-radius:12px;padding:12px;text-align:left;color:#dff7ff}
+.tile b{display:block;font-size:13px}.tile small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#6f94ab;font-size:11px;padding:18px 4px}
+@media(max-width:420px){.brand{font-size:29px}.orb{width:150px;height:150px}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="kicker">PERSONAL ARTIFICIAL INTELLIGENCE</div>
+    <div class="brand">J.A.R.V.I.S</div>
+    <div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+  </header>
+  <div class="orb-wrap"><button class="orb" id="mic" aria-label="Start voice input"><span>◉</span></button></div>
+  <div class="status" id="status">SYSTEM STANDBY · TAP THE CORE TO SPEAK</div>
+
+  <section class="panel">
+    <h2>COMMAND CHANNEL</h2>
+    <div id="chat" aria-live="polite">
+      <div class="msg bot">Hello. I am JARVIS. नमस्ते! आप मुझसे हिंदी या English में बात कर सकते हैं। माइक दबाकर बोलें या नीचे लिखें।</div>
+    </div>
+    <div class="controls">
+      <input id="entry" placeholder="Type a command..." autocomplete="off">
+      <button id="send">Send</button>
+      <button class="secondary" id="clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>QUICK COMMANDS</h2>
+    <div class="grid">
+      <button class="tile" data-cmd="What time is it?"><b>◷ समय बताओ</b><small>Current time</small></button>
+      <button class="tile" data-cmd="What is today's date?"><b>▦ आज की तारीख</b><small>Today's date</small></button>
+      <button class="tile" data-cmd="Tell me a motivational quote"><b>✦ मोटिवेशन</b><small>Daily inspiration</small></button>
+      <button class="tile" data-cmd="What can you do?"><b>⌘ Help</b><small>Available commands</small></button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>VOICE & PRIVACY</h2>
+    <p class="note">यह शुरुआती Android-friendly JARVIS prototype है। यह आपके ब्राउज़र की speech recognition और speech synthesis सुविधाओं का उपयोग करता है। अभी इसमें cloud AI brain/API जुड़ा नहीं है, इसलिए यह समय, तारीख और कुछ built-in commands का जवाब देता है। असली AI जवाब, web search और फोन के दूसरे काम जोड़ने के लिए सुरक्षित backend और Android permissions की जरूरत होगी।</p>
+    <p class="note">माइक तभी सक्रिय होगा जब आप बटन दबाएँगे। पहली बार ब्राउज़र microphone permission माँग सकता है। बेहतर अनुभव के लिए Chrome में खोलें और इंटरनेट चालू रखें।</p>
+  </section>
+  <div class="footer">JARVIS AI · PERSONAL ASSISTANT PROTOTYPE</div>
+</main>
+<script>
+const chat=document.getElementById('chat'), statusEl=document.getElementById('status'), entry=document.getElementById('entry');
+let recognition=null;
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function speak(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=1; speechSynthesis.speak(u)}
+function reply(q){
+ const s=q.toLowerCase();let a;
+ if(s.includes('time')||s.includes('समय')||s.includes('बजे')) a='अभी समय है '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'.';
+ else if(s.includes('date')||s.includes('तारीख')||s.includes('आज')) a='आज '+new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' है।';
+ else if(s.includes('motivat')||s.includes('मोटिवेशन')) a='हर बड़ा लक्ष्य छोटे कदमों से पूरा होता है। आज एक कदम जरूर बढ़ाइए!';
+ else if(s.includes('hello')||s.includes('नमस्ते')||s.includes('हेलो')) a='नमस्ते! मैं JARVIS हूँ। बताइए, मैं आपकी क्या मदद करूँ?';
+ else if(s.includes('what can you do')||s.includes('help')||s.includes('क्या कर')) a='अभी मैं समय, तारीख, अभिवादन और मोटिवेशन वाले commands समझ सकता हूँ। Advanced AI जवाब और web search जोड़ने के लिए सुरक्षित AI server connection अगला चरण है।';
+ else a='मैंने आपका command सुना: “'+q+'”. इस prototype में अभी यह command उपलब्ध नहीं है। असली AI brain जोड़ने के बाद मैं खुले सवालों के जवाब दे सकूँगा।';
+ add(a,'bot');speak(a);
+}
+function send(){const q=entry.value.trim();if(!q)return;add(q,'user');entry.value='';reply(q)}
+document.getElementById('send').onclick=send;
+entry.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.getElementById('clear').onclick=()=>{chat.innerHTML='';add('Conversation cleared. नमस्ते, मैं सुन रहा हूँ।','bot')};
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{entry.value=b.dataset.cmd;send()});
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){statusEl.textContent='VOICE INPUT NOT SUPPORTED · TRY CHROME';add('आपके ब्राउज़र में voice recognition उपलब्ध नहीं है। Android Chrome में खोलकर कोशिश करें।','bot');return}
+ recognition=new SR();recognition.lang='hi-IN';recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>statusEl.textContent='LISTENING · बोलिए...';
+ recognition.onerror=e=>statusEl.textContent='MIC ERROR · '+e.error;
+ recognition.onend=()=>{if(statusEl.textContent.startsWith('LISTENING'))statusEl.textContent='SYSTEM STANDBY'};
+ recognition.onresult=e=>{const q=e.results[0][0].transcript;add(q,'user');reply(q);statusEl.textContent='COMMAND RECEIVED'};
+ try{recognition.start()}catch(e){statusEl.textContent='PLEASE TRY AGAIN'}
+}
+document.getElementById('mic').onclick=startVoice;
+</script>
+</body></html>
